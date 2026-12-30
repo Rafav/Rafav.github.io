@@ -1,0 +1,66 @@
+# Góngora v8: resumen para seguir en Claude Code
+
+30 de diciembre de 2026. El detalle está en `informe_gongora_v8.md` y `nota_fechado_gongora.md`.
+
+## Qué es
+
+Calcula cuánto apoya el estilo que un soneto sea de Góngora. La v7 medía la distancia al centro de Góngora, y eso no distingue autores (AUC 0,50). La v8 compara cada soneto con los de 51 contemporáneos y se prueba con autores que el modelo no ha visto: AUC 0,96 en general y 0,88 entre satíricos. Da una razón de verosimilitud (RV) con su margen, no un veredicto.
+
+| Fichero | Para qué | Tarda |
+|---|---|--:|
+| `gongora_v8.py` | Autoría | 3 min |
+| `gongora_fecha.py` | Año aproximado (necesita `gongora_v8.py` al lado) | 1,5 min |
+| `gongora_ritmo.py` | Escansión con Rantanplan (94 % de versos exactos; el motor v5.2, 61 %) y Fourier con fase | 1 s por soneto |
+| `gongora_escansion_curada_v8.csv` | El CSV de escansión de Rafa, con los grupos corregidos según Carreira | — |
+
+## Arrancar
+
+```
+pip install numpy scikit-learn
+git clone --depth 1 https://github.com/bncolorado/CorpusSonetosSigloDeOro adso
+git clone --depth 1 https://github.com/linhd-postdata/rantanplan
+python3 gongora_v8.py --carreira gongora_obra-poetica.txt --adso adso --eval 449 439
+python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --eval 449 439
+python3 gongora_ritmo.py --rantanplan rantanplan --texto soneto.txt
+```
+
+- `gongora_obra-poetica.txt` es la edición de Carreira en texto plano. La tiene Rafa; no va en el zip.
+- `adso/` y `rantanplan/` son clones: no los subas al repositorio.
+- Comprobación: entre satíricos, el 449 da RV 1,45 [0,75–1,98] y el 439, 2,20 [1,38–3,78]. Fechas: 1613 y 1600, con 13 años de margen a cada lado.
+
+## Conclusiones
+
+- **«Con poca luz» (449):** muy probablemente de Góngora, por los testimonios (Vicuña, Pellicer, ms. Gor). La estilometría no decide.
+- **«Pálido sol» (439):** sin decidir. Carreira lo da por probable; sus rimas y su vocabulario van en contra.
+- **Inéditos de Góngora:** ninguno localizado.
+
+## Reglas
+
+- Entrena solo con los n.os 1-418 de Carreira. Los 419-477 son probables: se evalúan, no entrenan.
+- Nada de «compatible» o «atípico». En el 38 % de las sátiras seguras la RV queda entre 1/3 y 3, y eso no decide nada.
+- Valida con autores no vistos. Al fechar, deja fuera el año entero.
+- Verso 7 del 449: «gofo», no «golfo».
+- Antes de transcribir o anunciar un inédito, comprueba que no esté publicado.
+- Español, breve y en Markdown.
+
+## Ya probado, no repetir
+
+- **Que el 0,96 venga de la edición (Carreira frente a ADSO):** no. Véase `pruebas/informe_pruebas.md`.
+- **Fourier con la amplitud (v7):** no guarda en qué sílaba cae el acento. Con la fase sí, pero de 13 autores Góngora es el que peor se distingue.
+- **Sumar la prosodia de la v7 a la v8:** no mejora (0,000).
+- **Fechar por el ritmo:** falla más que decir siempre 1609.
+- **Fechar por n-gramas:** falla 7,8 años, frente a 11,6 de decir siempre 1609. En los satíricos la mejora puede ser nula.
+
+## Pendiente
+
+1. **Hecho el 30-12-2026: la etiqueta «satírico».** La pone `registro`, con la misma regla para todos y sin entrenar con Góngora. Reproduce la lista a ojo con AUC 0,94. En 40 sonetos ajenos leídos a ciegas: AUC 0,94, pero casi la mitad de los marcados (9 de 20) no me parecieron satíricos. Falta un segundo lector.
+2. **Los márgenes de la RV** son optimistas: no incluyen la incertidumbre del entrenamiento.
+3. **La columna `sinalefas` del CSV** cuenta de menos en unos 200 versos. Rantanplan puede servir para rehacerla.
+4. **Faltan README y pruebas automáticas.**
+5. **Los sonetos 464 y 468:** OBVIL pierde el texto que sigue a las cursivas; se toman de ADSO (`RESCATE`).
+6. **Por leer:** Matas Caballero (*Sonetos*, Cátedra, 2019) y López Bueno (2012).
+
+## Manuscritos, parado
+
+- **Sevilla, A 331/247 y 248:** no traen a Góngora en los índices ni en los ff. 1-30 del 248.
+- **BNE 22852, 14070/3 y R-8104:** traen o pueden traer poemas atribuidos a Góngora. Mira primero si Carreira ya los publicó; luego coteja los primeros versos con su índice.
