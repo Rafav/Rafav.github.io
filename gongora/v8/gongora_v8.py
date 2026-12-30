@@ -197,7 +197,13 @@ def repetidos(registros, minimo=22):
 
 
 # ─────────────────────────────── modelo ──────────────────────────────────────
-def vectorizador():
+FAMILIAS = ('caracteres', 'palabras')
+
+
+def vectorizador(familia='caracteres'):
+    """N-gramas de 2 a 4 caracteres, o palabras sueltas y pares de palabras seguidas."""
+    if familia == 'palabras':
+        return TfidfVectorizer(token_pattern=r'\S+', ngram_range=(1, 2), sublinear_tf=True, min_df=5)
     return TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 4), sublinear_tf=True, min_df=5)
 
 
@@ -219,12 +225,12 @@ def repartir(autores, es_g, semilla=SEMILLA):
     return p
 
 
-def puntuar(textos, es_g, pliegue, nuevos):
+def puntuar(textos, es_g, pliegue, nuevos, familia):
     """Puntuación fuera de muestra de cada soneto y media de los modelos para los textos nuevos."""
     s, sn = np.zeros(len(textos)), []
     for k in range(PLIEGUES):
         tr = pliegue != k
-        v = vectorizador()
+        v = vectorizador(familia)
         X = v.fit_transform([t for t, m in zip(textos, tr) if m])
         m = clasificador().fit(X, es_g[tr])
         s[~tr] = m.decision_function(v.transform([t for t, q in zip(textos, tr) if not q]))
@@ -392,24 +398,35 @@ def main():
     print(f'Etiqueta satírica frente a la lista a ojo de Góngora: AUC {roc_auc_score(ojo[G], q[G]):.3f}')
 
     # tres repartos distintos: la media amortigua el azar de los pliegues
-    S = [puntuar(T, G, repartir(A, G, SEMILLA + k), [normalizar(v) for _, v in casos]) for k in range(3)]
-    s, sn = np.mean([x for x, _ in S], 0), np.mean([y for _, y in S], 0)
+    # y dos familias de rasgos con el mismo peso, cada una en desviaciones típicas de los sonetos ajenos
+    P = {}
+    for fam in FAMILIAS:
+        S = [puntuar(T, G, repartir(A, G, SEMILLA + k), [normalizar(v) for _, v in casos], fam) for k in range(3)]
+        x, y = np.mean([x for x, _ in S], 0), np.mean([y for _, y in S], 0)
+        P[fam] = (x - x[~G].mean()) / x[~G].std(), (y - x[~G].mean()) / x[~G].std()
+    s, sn = np.mean([x for x, _ in P.values()], 0), np.mean([y for _, y in P.values()], 0)
     auc = roc_auc_score(G, s)
     m = gs | xs
     auc_s = roc_auc_score(G[m], s[m])
-    print(f'AUC con autores no vistos: {auc:.3f} en general · {auc_s:.3f} entre satíricos\n')
+    print(f'AUC con autores no vistos: {auc:.3f} en general · {auc_s:.3f} entre satíricos')
+    for fam, (x, _) in P.items():
+        print(f'   solo {fam}: {roc_auc_score(G, x):.3f} · {roc_auc_score(G[m], x[m]):.3f}')
+    print()
     print('RV: cuántas veces más probable es esta puntuación si el soneto es de Góngora que si no lo es.')
     print('(tope: 100 en general, 20 entre satíricos; S = satírico según la regla común)')
     res = []
-    for (id_, v), x, qx in zip(casos, sn, qn):
+    for i, ((id_, v), x, qx) in enumerate(zip(casos, sn, qn)):
         g = razon(s[G], s[~G], x, A[~G], tope=100)
         t = razon(s[gs], s[xs], x, A[xs], tope=20)
+        # RV satírica de cada familia por separado: si se contradicen, el resultado no es firme
+        por = {fam: round(float(np.clip(densidad(z[gs], zn[i]) / max(densidad(z[xs], zn[i]), 1e-9), 1 / 20, 20)), 2) for fam, (z, zn) in P.items()}
         res.append({'id': id_, 'incipit': v[0], 'puntuacion': round(float(x), 2),
                     'gongora_igual_o_menor': round(float(np.mean(s[G] <= x)), 3),
                     'ajenos_igual_o_mayor': round(float(np.mean(s[~G] >= x)), 3),
                     'satirico': bool(qx > UMBRAL_SATIRICO),
-                    'RV_general': [round(float(q), 2) for q in g], 'RV_satirico': [round(float(q), 2) for q in t]})
-        print(f'{id_:6s} general {g[0]:6.2f} [{g[1]:.2f}–{g[2]:.2f}]   satírico {t[0]:5.2f} [{t[1]:.2f}–{t[2]:.2f}] {'S' if qx > UMBRAL_SATIRICO else ' '} {v[0]}')
+                    'RV_general': [round(float(q), 2) for q in g], 'RV_satirico': [round(float(q), 2) for q in t], 'RV_satirico_por_familia': por})
+        marca = 'S' if qx > UMBRAL_SATIRICO else ' '
+        print(f'{id_:6s} general {g[0]:6.2f} [{g[1]:.2f}–{g[2]:.2f}]   satírico {t[0]:5.2f} [{t[1]:.2f}–{t[2]:.2f}] {marca}  car. {por["caracteres"]:5.2f} pal. {por["palabras"]:5.2f}  {v[0]}')
     sal = {'auc': round(float(auc), 3), 'auc_satirico': round(float(auc_s), 3), 'n_gongora': int(G.sum()),
            'n_ajenos': int((~G).sum()), 'resultados': res}
     if a.v7 and a.curado:

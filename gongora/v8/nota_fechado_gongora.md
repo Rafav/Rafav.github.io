@@ -1,6 +1,6 @@
 # Fechar sonetos de Góngora: el módulo y su error
 
-30 de diciembre de 2026 · Script: `gongora_fecha.py` (necesita `gongora_v8.py` en la misma carpeta)
+Diciembre de 2026 · Programa: `gongora_fecha.py` (necesita `gongora_v8.py` en la misma carpeta)
 
 ## Resultado
 
@@ -30,7 +30,7 @@ La última fila es la que más se parece al uso real, y ahí no se gana nada. Ta
 
 **Las dos fechas presuponen que los sonetos son de Góngora. Ni lo prueban ni lo desmienten.** Además, los dos son satíricos y solo probables: justo donde la mejora no está demostrada.
 
-- **«Con poca luz»**: coincidir con 1613 no confirma nada. Con un margen de 13 años a cada lado no se puede elegir entre 1613 y 1615. Tampoco lo arrastran las *Soledades*: si quito del aprendizaje todo lo de 1613-1615, sale 1611.
+- **«Con poca luz»**: coincidir con 1613 no confirma nada. Con un margen de 13 años a cada lado no se puede elegir entre 1613 y 1615. Tampoco lo arrastran las *Soledades*: si se quita del aprendizaje todo lo de 1613-1615, sale 1611.
 - **«Pálido sol»**: 1600 no contradice a Carreira, porque 1609 cae dentro del margen. A los satíricos, además, los fecha de media 4,7 años antes de la cuenta.
 
 ## Cómo usarlo
@@ -45,30 +45,26 @@ python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --validar
 - Tarda cerca de un minuto; con `--validar`, unos siete. No necesita ADSO.
 - `soneto.txt` lleva un verso por línea y ortografía moderna, como la de Carreira.
 - Si pides un soneto seguro, da la fecha calculada sin los poemas de su año.
-- La edición influye poco: con el texto de tu CSV en vez del de Carreira, la fecha cambia 0,6 años de media en 78 sonetos.
+- La edición influye poco: con el texto de ADSO en vez del de Carreira, la fecha cambia 0,6 años de media en 78 sonetos.
 
-## Cómo lo he probado
+## Cómo se ha probado
 
-Antes de probar nada escribí siete variantes y la regla para elegir: gana la que menos falle dejando fuera el año entero. Quito el año entero porque los sonetos escritos para una misma ocasión se reconocen por el tema. Después añadí otras dos, y no he elegido ninguna de ellas. No partía de cero: de anoche ya sabía que los caracteres separan antes y después de 1610 y que el ritmo no.
+Antes de probar nada se fijaron siete variantes y la regla para elegir: gana la que menos falle dejando fuera el año entero. Se quita el año entero porque los sonetos escritos para una misma ocasión se reconocen por el tema. Después se añadieron otras dos, y no se eligió ninguna de ellas. Ya se sabía que los caracteres separan antes y después de 1610 y que el ritmo no.
 
 | Variante | Error (años) |
 |---|--:|
 | Siempre la fecha mediana | 11,6 |
-| Tus dos rasgos: letras por verso y terminaciones distintas | 11,2 |
+| Dos rasgos: letras por verso y terminaciones distintas | 11,2 |
 | 4-gramas de rima, como vocabulario | 12,4 |
 | Las 100 palabras más frecuentes | 9,7 |
 | N-gramas de caracteres, solo con sonetos | 9,1 |
 | Media de las cuatro anteriores (añadida después) | 10,0 |
-| N-gramas de caracteres + tus dos rasgos | 8,7 |
+| N-gramas de caracteres + esos dos rasgos | 8,7 |
 | **N-gramas de caracteres, con toda la obra segura (elegida)** | **7,8** |
-| La elegida + tus dos rasgos (añadida después) | 7,7 |
-| Ritmo: 28 rasgos de la v7, en los 78 sonetos con escansión | 13,8 (mediana en esos 78: 13,6) |
+| La elegida + esos dos rasgos (añadida después) | 7,7 |
+| Ritmo: 28 rasgos prosódicos, en los 78 sonetos con escansión | 13,8 (mediana en esos 78: 13,6) |
 
-Lo que más ayuda es aprender también de lo que no es soneto: 253 textos, contando las *Soledades* como tres. Si aparto además los años vecinos, uno o dos por cada lado, la ventaja sobre la mediana sigue en 3,7 y 3,6 años.
-
-## Corrección al informe de anoche
-
-En la sección 7 escribí que, para datar, tu método tenía recorrido. **Lo rebajo.** Tus dos rasgos cambian con los años, pero solos fallan 11,2 años frente a 11,6, y esa mejora puede ser nula (de −1,0 a 1,9). Sumados al modelo elegido quitan una décima. El ritmo no fecha.
+Lo que más ayuda es aprender también de lo que no es soneto: 253 textos, contando las *Soledades* como tres. Si se apartan además los años vecinos, uno o dos por cada lado, la ventaja sobre la mediana sigue en 3,7 y 3,6 años.
 
 ## Una pista para leer
 
@@ -82,11 +78,11 @@ Al mirar en qué se apoya el módulo aparecen palabras que cambian con los años
 | por | 47 % → 17 % | 59 % → 35 % |
 | y | 98 % → 80 % | 94 % → 70 % |
 
-Es el porcentaje de poemas que usan la palabra: 49 sonetos antes de 1600 y 76 desde 1610. En las otras formas cuento solo el comienzo, unas 95 palabras. Las escogí entre 206 después de ver los datos, así que son una hipótesis. En los sonetos solo «aun» e «y» pasan el umbral estricto para tantas comparaciones.
+Es el porcentaje de poemas que usan la palabra: 49 sonetos antes de 1600 y 76 desde 1610. En las otras formas se cuenta solo el comienzo, unas 95 palabras. Se escogieron entre 206 después de ver los datos, así que son una hipótesis. En los sonetos solo «aun» e «y» pasan el umbral estricto para tantas comparaciones.
 
 ## Límites
 
 - El módulo hereda las fechas de Carreira. Si alguna está mal, aprende el error.
-- No he separado cuánto de la señal es estilo y cuánto es tema.
+- No se ha separado cuánto de la señal es estilo y cuánto es tema.
 - El margen del 80 % se cumple en el 81 % de los sonetos seguros, pero solo en el 62 % de los de 1582-1589.
-- La lista de satíricos la hice a ojo, y son solo 32.
+- La lista de satíricos está hecha a mano, y son solo 32.

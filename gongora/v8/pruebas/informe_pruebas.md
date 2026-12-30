@@ -1,98 +1,167 @@
-# ¿Puede la estilometría desmontar un testimonio?
+---
+title: "¿Puede la estilometría desmontar un testimonio?"
+subtitle: "Anexo técnico: pruebas, controles y tablas completas"
+date: "Diciembre de 2026"
+---
 
-30 de diciembre de 2026. Marcas: [L] comprobado en local o visto en facsímil. [W] leído en la web. [I] inferencia.
+**Respuesta breve:** por sí sola, no. Detecta dos de cada tres sonetos ajenos, pero solo la mitad de los satíricos. Las conclusiones están en `../informe_gongora_v8.md`; aquí, las pruebas que las sostienen.
 
-Se repite con `./ejecutar.sh CARPETA_DATOS CARPETA_SALIDA`. La carpeta de datos debe contener `gongora_obra-poetica.txt` y `corpus/adso`.
+**Términos.** El **AUC** es la probabilidad de que el método puntúe más alto un soneto de Góngora que uno ajeno, tomados ambos al azar: 0,5 es cara o cruz; 1, acertar siempre. La **razón de verosimilitud (RV)** dice cuántas veces más probable es una puntuación si el soneto es de Góngora: 1 no dice nada, 10 apoya, 0,1 va en contra. Entre corchetes, el intervalo del 95 %.
 
-## 1. La edición no explica el AUC [L]
+## 1. El examen
 
-En la v8, Góngora sale de Carreira y los demás, de ADSO. Hay 78 sonetos seguros en ambas ediciones:
+167 sonetos seguros de Góngora (29 satíricos) frente a 4.861 de otros 51 autores (486 satíricos). Diez pliegues, con autores enteros fuera, repetidos con tres repartos. Los 28 «probables» de Carreira no entrenan.
 
-| Modelo entrenado con | AUC, texto de Carreira | AUC, texto de ADSO |
+## 2. La edición no explica el resultado
+
+Góngora procede de la edición de Carreira y los demás autores, de ADSO. Hay 78 sonetos seguros en ambas:
+
+| Rasgos, entrenando y evaluando con esos 78 | Texto de Carreira | Texto de ADSO |
 |---|--:|--:|
-| Góngora de la v8 (167, Carreira) | 0,946 | 0,945 |
-| Solo esos 78, de Carreira | 0,908 | 0,907 |
-| Solo esos 78, de ADSO | 0,907 | 0,907 |
+| Caracteres | 0,908 | 0,907 |
+| Palabras | 0,919 | 0,916 |
+| Fourier de sonidos y límites de palabra | 0,782 | 0,784 |
+| Todo Fourier | 0,806 | 0,805 |
 
-## 2. Potencia [L]
+## 3. Todas las familias de rasgos
 
-Sonetos con RV de 1/10 o menos (evidencia seria en contra):
+Las 18 familias se fijaron antes de ver ningún resultado. La última columna es lo que cambia el AUC al sumar cada una a los caracteres.
 
-| | Ajenos detectados | Góngora auténtico rechazado |
+| Familia | AUC general | Entre satíricos | Sumada a los caracteres |
+|---|--:|--:|--:|
+| Caracteres, 2 a 4 | 0,960 [0,94–0,97] | 0,880 [0,82–0,94] | — |
+| Caracteres, 3 a 5 | 0,963 [0,95–0,98] | 0,886 [0,83–0,94] | +0,001 [−0,003, +0,005] |
+| **Palabras, 1 y 2** | **0,969 [0,96–0,98]** | **0,942 [0,90–0,97]** | **+0,011 [+0,004, +0,019]** |
+| Orden de palabras | 0,904 [0,88–0,93] | 0,792 [0,71–0,88] | +0,002 [−0,002, +0,005] |
+| Tema enmascarado | 0,866 [0,83–0,89] | 0,777 [0,70–0,85] | +0,002 [−0,003, +0,006] |
+| Pares de palabras raros | 0,828 [0,79–0,88] | 0,674 [0,56–0,80] | +0,001 [−0,004, +0,007] |
+| Palabras gramaticales | 0,787 [0,74–0,82] | 0,701 [0,60–0,79] | −0,001 [−0,003, +0,001] |
+| Rima | 0,751 [0,71–0,79] | 0,645 [0,54–0,75] | −0,002 [−0,003, 0,000] |
+| Vocales | 0,664 [0,62–0,71] | 0,531 [0,42–0,65] | −0,001 [−0,003, +0,001] |
+| Acentos | 0,630 [0,58–0,67] | 0,673 [0,59–0,76] | +0,003 [−0,001, +0,008] |
+| Fourier: acentos, amplitud | 0,589 [0,53–0,64] | 0,553 [0,43–0,66] | +0,001 [−0,003, +0,005] |
+| Fourier: acentos, con fase | 0,588 [0,52–0,64] | 0,567 [0,44–0,66] | 0,000 [−0,003, +0,004] |
+| Fourier: acentos, en dos dimensiones | 0,504 [0,45–0,55] | 0,544 [0,43–0,65] | −0,001 [−0,003, +0,001] |
+| Fourier: sonidos y límites de palabra | 0,785 [0,74–0,82] | 0,692 [0,56–0,81] | −0,001 [−0,003, +0,001] |
+| Fourier: sonidos en relación con el acento | 0,773 [0,73–0,81] | 0,644 [0,53–0,76] | −0,001 [−0,003, 0,000] |
+| Fourier: letras de todo el soneto | 0,738 [0,69–0,78] | 0,596 [0,47–0,72] | −0,001 [−0,003, 0,000] |
+| Fourier: sucesión de versos | 0,681 [0,64–0,72] | 0,550 [0,44–0,67] | −0,002 [−0,003, 0,000] |
+| Fourier: todas las señales | 0,827 [0,79–0,86] | 0,687 [0,56–0,80] | 0,000 [−0,003, +0,003] |
+
+Solo las palabras aportan una mejora clara. Entre satíricos suben el AUC 0,06 [0,01–0,12].
+
+## 4. ¿Fourier mide ritmo o simple frecuencia?
+
+Estos controles se añadieron después de ver la tabla anterior.
+
+| Señal | AUC general | Entre satíricos |
 |---|--:|--:|
-| Todos | 58 % | 1 % |
-| Satíricos | 10 % | 3 % (1 de 32) |
+| Frecuencia de cada sonido, sin posición | 0,697 | 0,607 |
+| **Fourier con fase, sin la frecuencia** | **0,769** | **0,702** |
+| — solo vocales | 0,665 | 0,581 |
+| — solo inicio de palabra | 0,699 | 0,604 |
+| — solo sílabas trabadas | 0,664 | 0,692 |
+| Los mismos datos por sílaba, sin Fourier | 0,783 | 0,682 |
+| Letras: frecuencia | 0,747 | 0,629 |
+| Letras: ritmo, sin la frecuencia | 0,644 | 0,498 |
 
-- «Con poca luz» (449): RV satírica 0,96. Con la misma regla satírica para todos, de 0,7 a 1,2.
-- «Un valentón de espátula», que ADSO da a Góngora y suele atribuirse a Cervantes: 0,98. El método no lo detecta.
-- «De humildes padres hija», apócrifo según las *Censuras* de Pólemos: RV general de 21, a favor de Góngora. También hay errores en ese sentido.
+En los sonidos y los límites de palabra hay ritmo, además de frecuencia. En las letras, casi todo es frecuencia. El perfil por sílaba rinde lo mismo que Fourier porque contiene la misma información.
 
-## 3. N.º 443, «¿Yo en justa injusta expuesto a la sentencia»
+Las sílabas y las sinalefas de estas señales se calculan de forma aproximada, a partir de la ortografía.
 
-RV 0,21 [0,13–0,32] general; 0,25 [0,05–0,47] satírica.
+## 5. Réplica con otros poetas
 
-- **BNE Ms. 2892**: «Soneto 7», con la nota «Al P.e Juan de Pineda de la Compañía porque no le premió un soneto» [L, facsímil en poesi.as]. Colección de obras de Góngora; el colofón dice copiar las copias del «Cardenal de Haro», con «muchos yerros». Jammes duda de que la mención de Faria sea auténtica [W, Todo Góngora, TG040].
-- **BNE Ms. 8645**, f. 28: abre los «Sonetos satíricos» [L, facsímil en poesi.as]. Carreira relaciona el códice con la edición de Vicuña de 1627 [W, TG111].
-- **Contexto**: justa de Sevilla por la beatificación de san Ignacio, 7 de febrero de 1610. Góngora participó y Pineda fue jurado. Las *Censuras* de Pólemos lo dan por suyo, pero catalogan como «probables» los de esa sección de Carreira [W].
-- Pineda no lo cita en su censura de Vicuña de 1628 [W]. No sé si es porque no estaba impreso o porque prefirió callarlo.
+Mismo examen, con otro poeta en el lugar de Góngora:
 
-**Valoración [I]:** los testimonios resisten. Quien habla es el concursante agraviado, y eso encaja con Góngora. No he comprobado que los dos códices sean independientes.
+| Poeta | Sonetos | Caracteres | Palabras | Suma |
+|---|--:|--:|--:|--:|
+| Lope de Vega | 1.327 | 0,906 | 0,914 | 0,924 |
+| Quevedo | 510 | 0,887 | 0,896 | 0,906 |
+| Herrera | 307 | 0,998 | 0,997 | 0,998 |
+| Cetina | 246 | 0,975 | 0,977 | 0,981 |
+| Villamediana | 202 | 0,916 | 0,931 | 0,933 |
+| Bartolomé L. de Argensola | 156 | 0,943 | 0,924 | 0,944 |
+| Litala y Castelví | 151 | 0,968 | 0,978 | 0,981 |
+| Francisco de Borja | 140 | 0,911 | 0,915 | 0,927 |
+| Soto de Rojas | 125 | 0,928 | 0,926 | 0,938 |
+| Ulloa y Pereira | 102 | 0,980 | 0,980 | 0,985 |
 
-## 4. N.º 470, «No de la sangre de la diosa bella»
+La suma iguala o mejora a los caracteres en los diez. Es el método elegido: media de ambas puntuaciones, sin pesos.
 
-RV 0,14 [0,08–0,22] general; 0,12 [0,06–0,19] entre serios.
+## 6. Potencia: cuánto detecta
 
-- Carreira lo deja como «probable» y sin fecha [L].
-- Perugi (*Limite* 9, 2015, n. 62) lo llama «atribuido» y, a través de Martos Pérez (2008: 132), remite a Lara Garrido 1988, p. 291: es la edición del *Cancionero antequerano*, que recopiló Ignacio de Toledo y Godoy en 1627-1628 [W].
-- No he localizado ningún otro testimonio. El catálogo de Todo Góngora no lista íncipits de sonetos: su silencio no prueba nada.
+| | Todos | Satíricos |
+|---|--:|--:|
+| AUC | 0,972 | 0,942 |
+| Ajenos con RV de 1/10 o menos | 66 % | 49 % |
+| Góngora auténtico con RV de 1/10 o menos | 1 de 167 | 0 de 29 |
+| Góngora con RV de 10 o más | 65 % | 21 % |
+| Ajenos con RV de 10 o más | 1,2 % | 0,4 % |
+| Góngora sin decidir (RV entre 1/3 y 3) | 16 % | 24 % |
 
-**Valoración [I]:** es el que tiene el apoyo más débil de los dos. Quizá su testimonio sea el *Cancionero antequerano* (Antequera, M/6), pero no he visto esa página ni sé qué atribución trae.
+**Dos casos de control**
 
-## 5. ¿Otro autor? [L]
+- «De humildes padres hija», tenido por apócrifo: RV general de 5,5 a favor de Góngora. El método se equivoca.
+- «Un valentón de espátula y gregüesco», que ADSO da a Góngora y a Cervantes: RV general de 0,18 [0,10–0,27], en contra de Góngora.
 
-Clasificación entre 36 autores con al menos 25 sonetos (acierta el 67 %; con Góngora, el 74 %):
+## 7. Los 28 sonetos probables
+
+| N.º | Primer verso | RV general | RV entre satíricos | Caracteres / palabras |
+|--:|---|--:|--:|--:|
+| 420 | Cisne gentil (después que crespo el vado | 11,4 [7,83–18,5] | 8,68 [3,42–20] | 3,18 / 17,3 |
+| 421 | Generoso don Juan, sobre quien llueve | 6,05 [4,58–8,76] | 7,23 [4,39–14,2] | 8,54 / 0,94 |
+| 422 | —¿Qué es, hombre o mujer, lo que han colgado? | 2,65 [2,03–3,67] | 3,82 [2,29–6,98] | 2,66 / 2,91 |
+| 424 | Huésped, sacro señor, no: peregrino | 30 [21–54] | 10,0 [1,80–20] | 8,19 / 12,6 |
+| 425 | Señora doña Luisa de Cardona | 7,66 [5,66–11,8] | 7,88 [4,20–16,3] | 4,62 / 4,22 |
+| 427 | Señor, aquel Dragón de inglés veneno | 50 [24–100] | 20 [2,10–20] | 20 / 16,2 |
+| 428 | Por tu vida, Lopillo, que me borres | 13,2 [9,06–22] | 8,94 [3,47–20] | 4,72 / 9,13 |
+| 433 | Yace debajo de esta piedra fría | 0,49 [0,33–0,72] | 0,54 [0,23–0,86] | 1,25 / 0,32 |
+| 435 | En una fortaleza preso queda | 5,48 [4,19–7,79] | 6,89 [4,19–14,1] | 3,10 / 8,34 |
+| 436 | Senteme a las riberas de un bufete | 0,51 [0,35–0,75] | 0,57 [0,25–0,90] | 1,43 / 0,31 |
+| 438 | Érase en Cuenca lo que nunca fuera | 1,38 [1,04–1,95] | 1,89 [1,18–3,03] | 2,30 / 1,07 |
+| 439 | Pálido sol en cielo encapotado | 0,57 [0,40–0,83] | 0,65 [0,30–1,03] | 2,20 / 0,25 |
+| 440 | Vimo, señora Lopa, su epopeia | 0,51 [0,35–0,75] | 0,57 [0,25–0,91] | 0,87 / 0,49 |
+| 441 | Lugar te da sublime el vulgo ciego | 16,9 [11,5–28] | 9,32 [3,56–20] | 4,77 / 11,7 |
+| 442 | Anacreonte español, no hay quien os tope | 35 [23–73] | 10,9 [0,85–20] | 9,07 / 15,4 |
+| 443 | ¿Yo en justa injusta expuesto a la sentencia | 0,89 [0,64–1,27] | 1,13 [0,67–1,79] | 0,25 / 4,04 |
+| 448 | No más moralidades de corrientes | 11,3 [7,78–18,4] | 8,66 [3,44–20] | 4,80 / 7,07 |
+| 449 | Con poca luz y menos disciplina | 0,76 [0,55–1,10] | 0,94 [0,53–1,49] | 1,45 / 0,60 |
+| 456 | Antes que alguna caja luterana | 2,94 [2,28–4,09] | 4,24 [2,55–8,23] | 2,17 / 4,19 |
+| 458 | No sois, aunque en edad de cuatro sietes | 25 [17,4–44] | 9,80 [2,52–20] | 13,4 / 7,16 |
+| 460 | Cierto poeta, en forma peregrina | 1,37 [1,03–1,94] | 1,88 [1,17–3,01] | 1,42 / 1,70 |
+| 462 | Doce sermones estampó Florencia | 14,3 [9,73–24] | 9,07 [3,47–20] | 5,90 / 6,95 |
+| 463 | Patos de la aguachirle castellana | 32 [22–59] | 10,2 [1,35–20] | 7,69 / 14,1 |
+| 464 | «Aquí del Conde Claros», dijo, y luego | 11,9 [8,23–19,6] | 8,76 [3,33–20] | 15,1 / 2,24 |
+| 466 | Quedando con tal peso en la cabeza | 0,35 [0,23–0,52] | 0,36 [0,11–0,60] | 0,60 / 0,39 |
+| 468 | Es el Orfeo del señor don Juan | 2,74 [2,11–3,81] | 3,96 [2,39–7,38] | 3,13 / 2,55 |
+| 470 | No de la sangre de la diosa bella | 0,06 [0,02–0,10] | 0,05 [0,05–0,14] | 0,17 / 0,06 |
+| 471 | Donde con labio alterno el Eritreo | 61 [26–100] | 20 [6,00–20] | 20 / 17,5 |
+
+La última columna es la RV entre satíricos de cada familia por separado. Cuando las dos se contradicen, como en el 421, el 439 o el 443, el resultado no es firme. Los topes son 100 y 20: con esta muestra no se pueden sostener cifras mayores.
+
+**Si se aprende solo de sátiras,** las diferencias se reducen: con caracteres, el 449 da 1,62 [1,04–3,39]; el 439, 0,98 [0,70–1,61]; el 443, 0,66 [0,36–0,96], y el 470, 0,95 [0,68–1,55]. Es un modelo mucho más débil (AUC de 0,70), porque solo tiene 29 ejemplos.
+
+## 8. ¿Otro autor?
+
+Clasificación entre 36 autores con al menos 25 sonetos, con n-gramas de caracteres. Acierta el 67 % de las veces; con Góngora, el 74 %.
 
 | Soneto | Más cercanos | Puesto de Góngora |
 |---|---|--:|
-| 443 | Bocángel, Hurtado de Mendoza, L. de Argensola, Villamediana: casi empatados | 10 |
-| 470 | Villamediana, F. de Borja, Quevedo | 8 |
+| 443 | Bocángel, Hurtado de Mendoza, L. L. de Argensola y Villamediana, casi empatados | 10 |
+| 470 | Villamediana, Francisco de Borja, Quevedo | 8 |
 | 449 | Góngora, Villamediana, Quevedo | 1 |
 | 439 | Quevedo, Góngora | 2 |
 
 Ningún candidato destaca. Quedan fuera los antequeranos: Martín de la Plaza (18 sonetos) y Espinosa (20) no llegan al mínimo, y Tejada no está en ADSO.
 
-## 6. Cautelas
+## 9. La etiqueta «satírico»
 
-- Se han mirado 25 «probables»: alguno puede salir bajo por azar.
-- Los apartados 2 y 3 usan la etiqueta satírica antigua.
+La asigna un modelo que aprende de los demás autores, con un léxico burlesco como punto de partida y sin ver a Góngora. Coincide con una lista de sátiras de Góngora hecha a mano con un AUC de 0,94. En una lectura a ciegas de 40 sonetos ajenos por un solo lector (una IA, Claude), 11 de los 20 marcados eran satíricos, y se escapó 1 de los otros 20. Falta un segundo lector.
 
-## 6 bis. Lector y etiqueta satírica, corregidos el 30-12-2026 [L]
+## 10. Textos
 
-- **Lector:** el n.º 466 se perdía porque se le pegaba el 466bis. En el 464 y el 468, el texto de OBVIL pierde lo que sigue a las cursivas, así que se toman de ADSO. Ningún soneto seguro estaba afectado.
-- **Etiqueta:** la misma regla para todos los autores, aprendida sin Góngora. Coincide con la lista a ojo con AUC 0,94. En 40 sonetos ajenos leídos a ciegas por un solo lector (Claude), AUC 0,94: 11 de los 20 marcados eran satíricos, y se escapó 1 de los otros 20.
+Dos sonetos, el 464 y el 468, están incompletos en la versión digital de Carreira y se toman de ADSO.
 
-| Entre satíricos | Antes | Ahora |
-|---|--:|--:|
-| Sonetos (Góngora / ajenos) | 32 / 115 | 29 / 486 |
-| AUC | 0,84 | 0,88 |
-| Ajenos con RV de 1/10 o menos | 10 % | 22 % |
-| Góngora auténtico con RV de 1/10 o menos | 1 de 32 | 1 de 29 |
-| 449 «Con poca luz» | 0,96 [0,53–1,51] | 1,45 [0,75–1,98] |
-| 439 «Pálido sol» | 1,39 [0,89–2,35] | 2,20 [1,38–3,78] |
-| 443 «¿Yo en justa injusta…?» | 0,25 [0,05–0,49] | 0,25 [0,05–0,50] |
-| 466 «Quedando con tal peso» | no se leía | 0,60 [0,23–0,93] |
+## Cómo repetirlo
 
-La regla no marca como satírico el 449, así que su RV general, 1,16 [0,89–1,61], es igual de pertinente.
-
-## 7. Por consultar
-
-1. Lara Garrido, *Cancionero antequerano. I: Variedad de sonetos*, 1988, p. 291: folio y atribución del 470.
-2. Matas Caballero, Góngora, *Sonetos*, 2019, pp. 1000-1010 (443) y su entrada del 470.
-3. Ciplijauskaité, *Sonetos completos*, 1981: aparato de ambos.
-
-## Fuentes
-
-- https://www.poesi.as/index101.htm
-- https://arxiu-web.upf.edu/todogongora/_pdf/manus.pdf
-- https://research.dial.uclouvain.be/server/api/core/bitstreams/ea107e2a-4b9c-4b5e-b76e-3d53b1127791/content
-- https://dialnet.unirioja.es/descarga/articulo/5905443.pdf
+`./ejecutar.sh CARPETA_DATOS CARPETA_SALIDA` (unos 12 minutos). La carpeta de datos debe contener `gongora_obra-poetica.txt`, `corpus/adso` y `corpus/rantanplan`.
