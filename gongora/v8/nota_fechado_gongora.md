@@ -21,22 +21,26 @@ La última fila es la que más se parece al uso real, y ahí no se gana nada. Ta
 
 **Tira hacia el centro.** Los sonetos de 1582-1589 los fecha 11 años tarde de media, y los de 1616-1624, 8 años pronto. «Mientras por competir con tu cabello», de 1582, le sale hacia 1603.
 
-## Los dos sonetos
+## Los cuatro sonetos en duda
 
 | Soneto | Módulo | Margen del 80 % | Carreira | López Bueno |
 |---|--:|---|---|---|
 | «Con poca luz» (449) | 1613 | 1600–1626 | ¿1613? | 1615 |
 | «Pálido sol» (439) | 1600 | 1587–1613 | ¿1609? | — |
+| «¿Yo en justa injusta…?» (443) | 1600 | 1587–1613 | ¿1609? | — |
+| «No de la sangre» (470) | 1614 | 1601–1627 | ¿? | — |
 
-**Las dos fechas presuponen que los sonetos son de Góngora. Ni lo prueban ni lo desmienten.** Además, los dos son satíricos y solo probables: justo donde la mejora no está demostrada.
+**Las fechas presuponen que los sonetos son de Góngora. Ni lo prueban ni lo desmienten.** Además, los cuatro son solo probables, y los tres primeros, satíricos: justo donde la mejora no está demostrada.
 
 - **«Con poca luz»**: coincidir con 1613 no confirma nada. Con un margen de 13 años a cada lado no se puede elegir entre 1613 y 1615. Tampoco lo arrastran las *Soledades*: si se quita del aprendizaje todo lo de 1613-1615, sale 1611.
 - **«Pálido sol»**: 1600 no contradice a Carreira, porque 1609 cae dentro del margen. A los satíricos, además, los fecha de media 4,7 años antes de la cuenta.
+- **«¿Yo en justa injusta…?»**: ocurre lo mismo. La justa sevillana con la que se relaciona es de 1610, dentro del margen.
+- **«No de la sangre»**: McGrady (1977) lo creyó un poema de juventud, y la fecha no lo apoya. De los 49 sonetos seguros anteriores a 1600, fechados sin ver los de su año, ninguno sale después de 1611.
 
 ## Cómo usarlo
 
 ```
-python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --eval 449 439
+python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --eval 449 439 443 470
 python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --eval probables
 python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --texto soneto.txt
 python3 gongora_fecha.py --carreira gongora_obra-poetica.txt --validar

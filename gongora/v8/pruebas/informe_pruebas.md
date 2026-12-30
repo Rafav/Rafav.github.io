@@ -6,7 +6,7 @@ date: "Diciembre de 2026"
 
 **Respuesta breve:** por sí sola, no. Detecta dos de cada tres sonetos ajenos, pero solo la mitad de los satíricos. Las conclusiones están en `../informe_gongora_v8.md`; aquí, las pruebas que las sostienen.
 
-**Términos.** El **AUC** es la probabilidad de que el método puntúe más alto un soneto de Góngora que uno ajeno, tomados ambos al azar: 0,5 es cara o cruz; 1, acertar siempre. La **razón de verosimilitud (RV)** dice cuántas veces más probable es una puntuación si el soneto es de Góngora: 1 no dice nada, 10 apoya, 0,1 va en contra. Entre corchetes, el intervalo del 95 %.
+**Términos.** El **AUC** (*area under the curve*, área bajo la curva) es la probabilidad de que el método puntúe más alto un soneto de Góngora que uno ajeno, tomados ambos al azar: 0,5 es cara o cruz; 1, acertar siempre. La **razón de verosimilitud (RV)** dice cuántas veces más probable es una puntuación si el soneto es de Góngora: 1 no dice nada, 10 apoya, 0,1 va en contra. Entre corchetes, el intervalo del 95 %.
 
 ## 1. El examen
 
@@ -145,7 +145,34 @@ El modelo aprende solo de Góngora (167 sonetos) y de un rival. Diez pliegues po
 
 El 470 queda en la parte baja de Góngora frente a todos salvo Cetina. El 439 solo se aleja de Góngora con claridad frente a Quevedo. Los sonidos y los acentos dan respuestas opuestas en ambos. Ninguna cifra atribuye el soneto al rival: el autor puede ser un tercero, y la proporción de sátiras de cada poeta puede influir.
 
-## 7. Potencia: cuánto detecta
+## 7. ¿Es el 470 del Góngora joven?
+
+McGrady (1977) propuso que «No de la sangre de la diosa bella» fuera obra de un Góngora principiante. Antes de ver los resultados se fijó qué era «joven»: los 32 sonetos seguros de 1582-1585. Como control, los 29 de 1609-1612.
+
+| Modelo | AUC, sonetos de 1582-1585 | AUC, sonetos de 1609-1612 | Jóvenes que puntúan como el 470 o menos | RV del 470 frente a los jóvenes |
+|---|--:|--:|--:|--:|
+| General | 0,949 [0,92–0,97] | 0,991 [0,98–1,00] | 0 de 32 | 0,17 [0,01–0,31] |
+| Sin sonetos de 1582-1585 al aprender | 0,888 [0,84–0,93] | 0,994 [0,99–1,00] | 4 de 32 | 0,72 [0,34–1,08] |
+| Control: sin sonetos de 1609-1612 al aprender | 0,957 [0,93–0,98] | 0,983 [0,97–0,99] | 0 de 32 | 0,15 [0,01–0,26] |
+| Solo con los de 1582-1585 | 0,977 [0,96–0,99] | 0,714 [0,61–0,80] | 0 de 32 | 0,01 [0,01–0,02] |
+
+- **El Góngora joven tiene un estilo propio.** Es la etapa que peor se reconoce, y la que más se resiente si falta en el aprendizaje. Quitar los de madurez apenas cambia nada.
+- **El 470 no se parece a ese estilo.** El modelo que solo conoce al Góngora joven tampoco lo reconoce. El 54 % de los sonetos ajenos puntúa ahí igual o más alto.
+- **Límite.** La segunda fila muestra lo que ocurriría con una etapa desconocida, por ejemplo anterior a 1582: el método no podría descartarla.
+
+**La fecha.** `gongora_fecha.py` sitúa el 470 hacia 1614 (1601-1627 al 80 %). Fechando cada soneto seguro sin ver los de su año:
+
+| Años reales | Sonetos | Fecha estimada, mediana | Entre | Fechados en 1614 o después |
+|---|--:|--:|---|--:|
+| 1582-1585 | 32 | 1593,5 | 1581-1610 | 0 |
+| 1586-1599 | 17 | 1599 | 1591-1611 | 0 |
+| 1600-1608 | 33 | 1604 | 1584-1616 | 4 |
+| 1609-1615 | 44 | 1610 | 1592-1619 | 12 |
+| 1616-1624 | 41 | 1613 | 1601-1625 | 18 |
+
+La fecha presupone que el soneto es de Góngora: sirve para valorar la hipótesis de juventud, no la autoría.
+
+## 8. Potencia: cuánto detecta
 
 | | Todos | Satíricos |
 |---|--:|--:|
@@ -161,7 +188,7 @@ El 470 queda en la parte baja de Góngora frente a todos salvo Cetina. El 439 so
 - «De humildes padres hija», tenido por apócrifo: RV general de 5,5 a favor de Góngora. El método se equivoca.
 - «Un valentón de espátula y gregüesco», que ADSO da a Góngora y a Cervantes: RV general de 0,18 [0,10–0,27], en contra de Góngora.
 
-## 8. Los 28 sonetos probables
+## 9. Los 28 sonetos probables
 
 | N.º | Primer verso | RV general | RV entre satíricos | Caracteres / palabras |
 |--:|---|--:|--:|--:|
@@ -198,7 +225,7 @@ La última columna es la RV entre satíricos de cada familia por separado. Cuand
 
 **Si se aprende solo de sátiras,** las diferencias se reducen: con caracteres, el 449 da 1,62 [1,04–3,39]; el 439, 0,98 [0,70–1,61]; el 443, 0,66 [0,36–0,96], y el 470, 0,95 [0,68–1,55]. Es un modelo mucho más débil (AUC de 0,70), porque solo tiene 29 ejemplos.
 
-## 9. ¿Otro autor?
+## 10. ¿Otro autor?
 
 Clasificación entre 36 autores con al menos 25 sonetos, con n-gramas de caracteres. Acierta el 67 % de las veces; con Góngora, el 74 %.
 
@@ -211,14 +238,14 @@ Clasificación entre 36 autores con al menos 25 sonetos, con n-gramas de caracte
 
 Ningún candidato destaca. Quedan fuera los antequeranos: Martín de la Plaza (18 sonetos) y Espinosa (20) no llegan al mínimo, y Tejada no está en ADSO.
 
-## 10. La etiqueta «satírico»
+## 11. La etiqueta «satírico»
 
 La asigna un modelo que aprende de los demás autores, con un léxico burlesco como punto de partida y sin ver a Góngora. Coincide con una lista de sátiras de Góngora hecha a mano con un AUC de 0,94. En una lectura a ciegas de 40 sonetos ajenos por un solo lector (una IA, Claude), 11 de los 20 marcados eran satíricos, y se escapó 1 de los otros 20. Falta un segundo lector.
 
-## 11. Textos
+## 12. Textos
 
 Dos sonetos, el 464 y el 468, están incompletos en la versión digital de Carreira y se toman de ADSO.
 
 ## Cómo repetirlo
 
-`./ejecutar.sh CARPETA_DATOS CARPETA_SALIDA` (unos 16 minutos). La carpeta de datos debe contener `gongora_obra-poetica.txt`, `corpus/adso` y `corpus/rantanplan`.
+`./ejecutar.sh CARPETA_DATOS CARPETA_SALIDA` (unos 25 minutos). La carpeta de datos debe contener `gongora_obra-poetica.txt`, `corpus/adso` y `corpus/rantanplan`.

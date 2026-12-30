@@ -11,7 +11,7 @@ date: "Diciembre de 2026"
 - **En duelos contra un solo poeta todo mejora.** Frente a Quevedo, los n-gramas llegan a 0,98 y los sonidos a 0,79. Añadir Fourier a los n-gramas sigue sin aportar nada apreciable.
 - **«Con poca luz y menos disciplina» es muy probablemente de Góngora**, por sus testimonios. La estilometría no se inclina por ningún lado.
 - **«Pálido sol en cielo encapotado» queda sin decidir.** Sus rimas y su vocabulario van en contra, y en el duelo con Quevedo queda más cerca de este.
-- **«No de la sangre de la diosa bella» es el caso más dudoso** de los sonetos que Carreira da por probables. Tiene más respaldo manuscrito que otros, con cinco testimonios a nombre de Góngora, pero el estilo va claramente en contra.
+- **«No de la sangre de la diosa bella» es el caso más dudoso** de los sonetos que Carreira da por probables. Tiene más respaldo manuscrito que otros, con cinco testimonios a nombre de Góngora, pero el estilo va claramente en contra. Que sea un poema de juventud tampoco lo explica bien.
 
 ## 1. Qué se pregunta y cómo se mide
 
@@ -23,8 +23,8 @@ La pregunta es si un soneto se parece más a Góngora que a sus contemporáneos.
 
 **Los términos**
 
-- **AUC.** Si se toman al azar un soneto de Góngora y otro ajeno, es la probabilidad de que el método puntúe más alto el de Góngora. 0,5 equivale a echarlo a cara o cruz; 1, a acertar siempre.
-- **Razón de verosimilitud (RV).** Cuántas veces más probable es la puntuación de un soneto si es de Góngora que si no lo es. Un 1 no dice nada; un 10 apoya a Góngora; un 0,1 va en contra. No es la probabilidad de que sea suyo.
+- **AUC** (*area under the curve*, área bajo la curva). Mide si el método es bueno. Si se toman al azar un soneto de Góngora y otro ajeno, es la probabilidad de que el método puntúe más alto el de Góngora. 0,5 equivale a echarlo a cara o cruz; 1, a acertar siempre.
+- **Razón de verosimilitud (RV).** Mide qué dice el método de un soneto concreto. Cuántas veces más probable es la puntuación de un soneto si es de Góngora que si no lo es. Un 1 no dice nada; un 10 apoya a Góngora; un 0,1 va en contra. No es la probabilidad de que sea suyo.
 - **Entre corchetes** va siempre el intervalo del 95 %: el margen de error.
 - **N-grama.** Una secuencia de *n* elementos seguidos. «con poca» es un 2-grama de palabras; «poc» y «oca», 3-gramas de caracteres.
 - **Análisis de Fourier.** Descompone una serie en ondas. En un verso, mide si algo se repite cada dos sílabas, cada tres, etc. La *amplitud* dice cuánto se repite; la *fase*, en qué sílaba cae.
@@ -171,21 +171,29 @@ Está en dos colecciones de obras de Góngora: BNE, ms. 2892, con una nota que l
 
 | Sigla | Lugar | Manuscrito |
 |---|---|---|
-| AP | f. 244v | Martín de Angulo y Pulgar, 1639, con una explicación del poema |
-| E | p. 54 | Probablemente el ms. Estrada (Fundación Lázaro Galdiano, M 23-17) |
-| R | p. 54 | Ms. Rennert (Universidad de Pensilvania, Codex 187) |
-| CS | f. 28r | Sin identificar |
-| SS | f. 103r | Sin identificar |
+| AP | f. 244v | Fundación March, B87-V3-10: copia de Martín de Angulo y Pulgar, 1639, con una explicación del poema |
+| SS | f. 103r | Fundación March, B106-V1-25; perteneció a los duques de Medinaceli |
+| E | p. 54 | «Estrada»: Fundación Lázaro Galdiano, M 23-17 |
+| R | p. 54 | «Rennert»: Universidad de Pensilvania, Codex 187 |
+| CS | f. 28r | «Cuesta Saavedra»: BNE, ms. 3906, que reúne materiales de procedencias dispares |
 
-No son cinco testigos independientes: Carreira emparenta E y R. El copista de R lo incluye entre los amorosos y confiesa: «No hemos sabido el assumpto de este sonetto». Hugo Rennert lo publicó a partir de ese códice en 1897. El *Cancionero antequerano* no figura entre los testimonios de Matas Caballero.
+No son cinco testigos independientes, sino tres grupos como mucho. Según Carreira, SS depende de AP y de la edición de Hozes de 1633, y E y R están emparentados. De CS no consta relación con los demás. Son relaciones generales entre códices: para este soneto habría que cotejar las variantes. Matas Caballero considera fiables estos manuscritos, pero no suficientes para certificar la autoría. El copista de R lo incluye entre los amorosos y confiesa: «No hemos sabido el assumpto de este sonetto». Hugo Rennert lo publicó a partir de ese códice en 1897. El *Cancionero antequerano* no figura entre los testimonios de Matas Caballero.
 
 **El estilo.** Es el único de los cuatro en el que caracteres y palabras coinciden en contra. En nueve de los diez duelos con n-gramas, como mucho el 7 % de los sonetos seguros de Góngora puntúa tan bajo. Frente a Quevedo no lo hace ninguno, y el 42 % de los de Quevedo puntúa igual o más alto. En la clasificación entre 36 autores, los más cercanos son Villamediana, Francisco de Borja y Quevedo, sin que ninguno destaque. Los poetas antequeranos apenas están representados en el corpus.
 
-**La estilometría, por sí sola, no desmonta un testimonio.** Señala dónde merece la pena volver a los manuscritos. Aquí, en el 470: la atribución es antigua y repetida, y la pregunta es si todos esos manuscritos dependen de una misma colección.
+**¿Un poema de juventud?** Lo propuso McGrady (1977), citado por Matas Caballero: sería obra de un Góngora principiante, que luego no la habría recogido. Se ha comprobado con los 32 sonetos seguros de 1582-1585:
+
+- El método los reconoce algo peor que los de madurez (AUC de 0,95, frente a 0,99 en los de 1609-1612), pero los reconoce. Ninguno puntúa tan bajo como el 470.
+- Si se compara el 470 solo con esos sonetos tempranos, la RV sube de 0,06 a 0,17 [0,01–0,31]: menos en contra, pero en contra.
+- El módulo de fechas lo sitúa hacia 1614. A ninguno de los 49 sonetos seguros anteriores a 1600 le asigna una fecha tan tardía.
+
+**Queda un resquicio.** Si el método aprende sin ningún soneto de 1582-1585, el 470 deja de ser anómalo entre ellos: 4 de los 32 puntúan igual o más bajo, y la RV es de 0,72 [0,34–1,08]. Un poema anterior a 1582, de una etapa que no conocemos, podría pasar inadvertido. Aun así, la fecha estimada apunta en sentido contrario.
+
+**La estilometría, por sí sola, no desmonta un testimonio.** Señala dónde merece la pena volver a los manuscritos. Aquí, en el 470: la atribución es antigua, y la pregunta es si los tres grupos de manuscritos remontan a una misma colección.
 
 ## 7. ¿Se puede fechar un soneto por su estilo?
 
-Solo de forma orientativa. Los n-gramas de caracteres fallan 7,8 años de media; decir siempre 1609, la fecha mediana, falla 11,6. Entre los satíricos, la mejora puede ser nula. Los acentos y Fourier no fechan: fallan unos 12 años. El detalle está en `nota_fechado_gongora.md`.
+Solo de forma orientativa. Los n-gramas de caracteres fallan 7,8 años de media; decir siempre 1609, la fecha mediana, falla 11,6. Entre los satíricos, la mejora puede ser nula. Los acentos y Fourier no fechan: fallan unos 12 años. A ninguno de los sonetos seguros anteriores a 1600 le asigna una fecha posterior a 1611. El detalle está en `nota_fechado_gongora.md`.
 
 ## 8. Manuscritos por explorar
 
@@ -200,7 +208,8 @@ No se ha localizado ningún poema inédito de Góngora. Quedan estas pistas:
 
 ## 9. Lo que falta por consultar
 
-- Matas Caballero, ed., Góngora, *Sonetos*, Cátedra, 2019: solo se han visto fragmentos en Google Books. Falta identificar las siglas CS y SS, confirmar E y leer su comentario al 470.
+- Matas Caballero, ed., Góngora, *Sonetos*, Cátedra, 2019: solo se han visto fragmentos en Google Books. Falta leer entero su comentario al 470.
+- McGrady (1977), citado a través de Matas Caballero.
 - Ciplijauskaité, ed., *Sonetos completos*, 1981: aparato de los cuatro sonetos y, en el 449, si lo trae o no el manuscrito Chacón (pp. 523-525).
 - Lara Garrido, ed., *Cancionero antequerano*, 1988, p. 291. Por lo que cita Perugi (2015), parece comentar un soneto de Tejada y compararlo con el 470, no editar este.
 - López Bueno (2012) se cita a través del corpus Pólemos, no directamente.

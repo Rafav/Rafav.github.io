@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pruebas de la v8: ediciones, potencia y familias de rasgos (unos 16 min).
+# Pruebas de la v8: ediciones, potencia y familias de rasgos (unos 25 min).
 # Uso: ejecutar.sh CARPETA_DATOS CARPETA_SALIDA
 #   CARPETA_DATOS contiene gongora_obra-poetica.txt, corpus/adso y corpus/rantanplan
 set -e
@@ -30,3 +30,7 @@ printf '%s\n' LopeDeVega Quevedo FernandoDeHerrera GutierreDeCetina JuanDeTassis
   FcodeBorja PedroSotoDeRojas LuisDeUlloaYPereira | xargs -P3 -L1 python3 "$AQUI/capas_duelos.py" > duelos.txt
 for a in Quevedo JuanDeTassisYPeralta JosephDeLitalaYCastelvi; do for e in carr adso; do echo "$e $a"; done; done |
   xargs -P3 -L1 bash -c 'EDICION=$1 python3 "$0/capas_duelos.py" $2' "$AQUI" > duelos_edicion.txt
+
+# ¿Es el 470 del Góngora joven?
+for r in 0 1 2; do for m in sin_joven sin_maduro solo_joven; do echo $m $r; done; done | xargs -P3 -L1 python3 "$AQUI/capas_joven.py"
+python3 "$AQUI/capas_joven.py" resumen > joven.txt
