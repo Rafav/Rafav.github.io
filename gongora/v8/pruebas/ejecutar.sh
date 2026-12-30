@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pruebas de la v8: ediciones, potencia y familias de rasgos (unos 12 min).
+# Pruebas de la v8: ediciones, potencia y familias de rasgos (unos 16 min).
 # Uso: ejecutar.sh CARPETA_DATOS CARPETA_SALIDA
 #   CARPETA_DATOS contiene gongora_obra-poetica.txt, corpus/adso y corpus/rantanplan
 set -e
@@ -24,3 +24,9 @@ for e in carr adso; do for c in n_car_2_4 n_palabras f_fonico_fase f_todo; do ec
 python3 "$AQUI/capas_analiza.py" > capas_analisis.txt & python3 "$AQUI/capas_palabras.py" > capas_palabras.txt & wait
 printf '%s\n' LopeDeVega Quevedo FernandoDeHerrera GutierreDeCetina JuanDeTassisYPeralta ArgensolaBartolome JosephDeLitalaYCastelvi \
   FcodeBorja PedroSotoDeRojas LuisDeUlloaYPereira | xargs -P3 -L1 python3 "$AQUI/capas_otros.py" > capas_otros.txt
+
+# Duelos: Góngora contra un solo poeta, y control de edición
+printf '%s\n' LopeDeVega Quevedo FernandoDeHerrera GutierreDeCetina JuanDeTassisYPeralta ArgensolaBartolome JosephDeLitalaYCastelvi \
+  FcodeBorja PedroSotoDeRojas LuisDeUlloaYPereira | xargs -P3 -L1 python3 "$AQUI/capas_duelos.py" > duelos.txt
+for a in Quevedo JuanDeTassisYPeralta JosephDeLitalaYCastelvi; do for e in carr adso; do echo "$e $a"; done; done |
+  xargs -P3 -L1 bash -c 'EDICION=$1 python3 "$0/capas_duelos.py" $2' "$AQUI" > duelos_edicion.txt

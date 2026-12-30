@@ -88,7 +88,64 @@ Mismo examen, con otro poeta en el lugar de Góngora:
 
 La suma iguala o mejora a los caracteres en los diez. Es el método elegido: media de ambas puntuaciones, sin pesos.
 
-## 6. Potencia: cuánto detecta
+## 6. Duelos: Góngora contra un solo poeta
+
+El modelo aprende solo de Góngora (167 sonetos) y de un rival. Diez pliegues por sonetos y tres repartos. Entre paréntesis, el AUC del modelo general frente a ese mismo rival, sin haberlo visto.
+
+| Rival | Caracteres | Palabras | N-gramas (suma) | Sonidos | Acentos | Sumar Fourier a los n-gramas |
+|---|--:|--:|--:|--:|--:|--:|
+| Lope de Vega | 0,986 (0,954) | 0,988 (0,964) | 0,992 (0,968) | 0,833 (0,761) | 0,734 (0,582) | +0,002 [0,000, +0,004] |
+| Quevedo | 0,974 (0,945) | 0,981 (0,976) | 0,985 (0,972) | 0,794 (0,747) | 0,718 (0,632) | +0,001 [−0,002, +0,004] |
+| Herrera | 1,000 (0,971) | 1,000 (0,985) | 1,000 (0,984) | 0,889 (0,787) | 0,764 (0,484) | 0,000 [0,000, 0,000] |
+| Cetina | 0,997 (0,985) | 0,997 (0,992) | 0,999 (0,992) | 0,951 (0,854) | 0,853 (0,346) | 0,000 [−0,001, +0,002] |
+| Villamediana | 0,979 (0,917) | 0,967 (0,921) | 0,982 (0,926) | 0,802 (0,756) | 0,675 (0,544) | −0,003 [−0,009, +0,003] |
+| Bartolomé L. de Argensola | 0,986 (0,973) | 0,973 (0,975) | 0,986 (0,982) | 0,851 (0,787) | 0,695 (0,654) | −0,001 [−0,006, +0,003] |
+| Litala y Castelví | 0,996 (0,929) | 0,991 (0,944) | 0,997 (0,948) | 0,795 (0,708) | 0,700 (0,653) | −0,001 [−0,004, +0,002] |
+| Francisco de Borja | 0,994 (0,974) | 0,977 (0,977) | 0,994 (0,983) | 0,825 (0,748) | 0,901 (0,864) | +0,002 [−0,001, +0,005] |
+| Soto de Rojas | 0,981 (0,970) | 0,973 (0,971) | 0,983 (0,976) | 0,782 (0,758) | 0,860 (0,665) | +0,006 [+0,001, +0,012] |
+| Ulloa y Pereira | 0,999 (0,984) | 0,995 (0,990) | 1,000 (0,992) | 0,846 (0,779) | 0,915 (0,778) | 0,000 [−0,002, +0,001] |
+
+- **N-gramas:** el duelo mejora al modelo general en ocho de los diez rivales, entre 0,007 y 0,056. Con Argensola y Soto de Rojas la diferencia no es clara.
+- **Acentos:** es donde más cambia. El modelo general se equivoca con Cetina (0,35, peor que el azar) porque aprende de la mezcla; el duelo sube a 0,85.
+- **Fourier sumado a los n-gramas** (un tercio del peso): solo mejora con Soto de Rojas, y muy poco. Con diez comparaciones, una así puede darse por azar.
+- **Los dos exámenes no son iguales.** En el duelo el rival es conocido; en el general, no. El duelo responde a «¿Góngora o este otro?», no a «¿es de Góngora?».
+
+**Control de edición.** Con los 78 sonetos de Góngora que están en ambas ediciones:
+
+| Rival | N-gramas, texto de Carreira | N-gramas, texto de ADSO | Sonidos, Carreira | Sonidos, ADSO |
+|---|--:|--:|--:|--:|
+| Quevedo | 0,962 | 0,961 | 0,814 | 0,820 |
+| Villamediana | 0,969 | 0,967 | 0,811 | 0,809 |
+| Litala y Castelví | 0,985 | 0,986 | 0,817 | 0,820 |
+
+**Los cuatro sonetos en duda, con n-gramas.** Porcentaje de sonetos seguros de Góngora que puntúan igual o más bajo / porcentaje de sonetos del rival que puntúan igual o más alto:
+
+| Rival | 449 | 439 | 443 | 470 |
+|---|--:|--:|--:|--:|
+| Lope de Vega | 4 / 5 | 11 / 2 | 11 / 2 | 1 / 18 |
+| Quevedo | 11 / 4 | 1 / 19 | 10 / 5 | 0 / 42 |
+| Herrera | 26 / 0 | 26 / 0 | 41 / 0 | 7 / 0 |
+| Cetina | 14 / 0 | 32 / 0 | 9 / 0 | 27 / 0 |
+| Villamediana | 4 / 10 | 18 / 3 | 4 / 9 | 3 / 11 |
+| Bartolomé L. de Argensola | 36 / 0 | 47 / 0 | 0 / 12 | 3 / 9 |
+| Litala y Castelví | 40 / 0 | 11 / 1 | 43 / 0 | 4 / 1 |
+| Francisco de Borja | 30 / 0 | 23 / 0 | 4 / 6 | 1 / 26 |
+| Soto de Rojas | 51 / 1 | 53 / 0 | 19 / 3 | 2 / 7 |
+| Ulloa y Pereira | 9 / 0 | 28 / 0 | 14 / 0 | 0 / 9 |
+
+**Los cuatro, frente a Quevedo, según los rasgos:**
+
+| Rasgos | 449 | 439 | 443 | 470 |
+|---|--:|--:|--:|--:|
+| Caracteres | 17 / 5 | 5 / 15 | 2 / 24 | 1 / 38 |
+| Palabras | 10 / 6 | 1 / 25 | 23 / 1 | 0 / 50 |
+| N-gramas | 11 / 4 | 1 / 19 | 10 / 5 | 0 / 42 |
+| Sonidos | 15 / 46 | 70 / 3 | 18 / 39 | 10 / 59 |
+| Acentos | 46 / 28 | 0 / 99 | 5 / 84 | 81 / 4 |
+
+El 470 queda en la parte baja de Góngora frente a todos salvo Cetina. El 439 solo se aleja de Góngora con claridad frente a Quevedo. Los sonidos y los acentos dan respuestas opuestas en ambos. Ninguna cifra atribuye el soneto al rival: el autor puede ser un tercero, y la proporción de sátiras de cada poeta puede influir.
+
+## 7. Potencia: cuánto detecta
 
 | | Todos | Satíricos |
 |---|--:|--:|
@@ -104,7 +161,7 @@ La suma iguala o mejora a los caracteres en los diez. Es el método elegido: med
 - «De humildes padres hija», tenido por apócrifo: RV general de 5,5 a favor de Góngora. El método se equivoca.
 - «Un valentón de espátula y gregüesco», que ADSO da a Góngora y a Cervantes: RV general de 0,18 [0,10–0,27], en contra de Góngora.
 
-## 7. Los 28 sonetos probables
+## 8. Los 28 sonetos probables
 
 | N.º | Primer verso | RV general | RV entre satíricos | Caracteres / palabras |
 |--:|---|--:|--:|--:|
@@ -141,7 +198,7 @@ La última columna es la RV entre satíricos de cada familia por separado. Cuand
 
 **Si se aprende solo de sátiras,** las diferencias se reducen: con caracteres, el 449 da 1,62 [1,04–3,39]; el 439, 0,98 [0,70–1,61]; el 443, 0,66 [0,36–0,96], y el 470, 0,95 [0,68–1,55]. Es un modelo mucho más débil (AUC de 0,70), porque solo tiene 29 ejemplos.
 
-## 8. ¿Otro autor?
+## 9. ¿Otro autor?
 
 Clasificación entre 36 autores con al menos 25 sonetos, con n-gramas de caracteres. Acierta el 67 % de las veces; con Góngora, el 74 %.
 
@@ -154,14 +211,14 @@ Clasificación entre 36 autores con al menos 25 sonetos, con n-gramas de caracte
 
 Ningún candidato destaca. Quedan fuera los antequeranos: Martín de la Plaza (18 sonetos) y Espinosa (20) no llegan al mínimo, y Tejada no está en ADSO.
 
-## 9. La etiqueta «satírico»
+## 10. La etiqueta «satírico»
 
 La asigna un modelo que aprende de los demás autores, con un léxico burlesco como punto de partida y sin ver a Góngora. Coincide con una lista de sátiras de Góngora hecha a mano con un AUC de 0,94. En una lectura a ciegas de 40 sonetos ajenos por un solo lector (una IA, Claude), 11 de los 20 marcados eran satíricos, y se escapó 1 de los otros 20. Falta un segundo lector.
 
-## 10. Textos
+## 11. Textos
 
 Dos sonetos, el 464 y el 468, están incompletos en la versión digital de Carreira y se toman de ADSO.
 
 ## Cómo repetirlo
 
-`./ejecutar.sh CARPETA_DATOS CARPETA_SALIDA` (unos 12 minutos). La carpeta de datos debe contener `gongora_obra-poetica.txt`, `corpus/adso` y `corpus/rantanplan`.
+`./ejecutar.sh CARPETA_DATOS CARPETA_SALIDA` (unos 16 minutos). La carpeta de datos debe contener `gongora_obra-poetica.txt`, `corpus/adso` y `corpus/rantanplan`.

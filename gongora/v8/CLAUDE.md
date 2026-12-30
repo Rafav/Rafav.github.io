@@ -32,7 +32,7 @@ python3 gongora_ritmo.py --rantanplan rantanplan --texto soneto.txt
 
 - **«Con poca luz» (449):** muy probablemente de Góngora, por los testimonios (Vicuña, Pellicer, ms. Gor). La estilometría no decide.
 - **«Pálido sol» (439):** sin decidir. Carreira lo da por probable; sus rimas y su vocabulario van en contra.
-- **443:** caracteres (0,25) y palabras (4,0) se contradicen; los testimonios resisten. **470:** las dos van en contra; es el más dudoso.
+- **443:** caracteres (0,25) y palabras (4,0) se contradicen; los testimonios resisten. **470:** las dos van en contra; es el más dudoso por estilo, pero cinco manuscritos lo dan a Góngora (Matas 2019, n.º 207; E y R están emparentados).
 - **Inéditos de Góngora:** ninguno localizado.
 
 ## Reglas
@@ -49,6 +49,7 @@ python3 gongora_ritmo.py --rantanplan rantanplan --texto soneto.txt
 - **Que el 0,96 venga de la edición (Carreira frente a ADSO):** no. Véase `pruebas/informe_pruebas.md`.
 - **Fourier de los acentos:** AUC 0,59, con fase o sin ella.
 - **Fourier de sonidos y límites de palabra:** AUC 0,79 (0,77 sin la frecuencia). Es señal real, pero sumada a los caracteres no añade nada.
+- **Duelos contra un solo poeta** (`pruebas/capas_duelos.py`): n-gramas 0,98-1,00, sonidos 0,78-0,95, acentos 0,68-0,92. Fourier no mejora los n-gramas. Frente a Quevedo, el 439 y el 470 quedan más cerca de Quevedo; no es una atribución.
 - **Sumar la prosodia de la v7 a la v8:** no mejora (0,000).
 - **Fechar por el ritmo:** falla más que decir siempre 1609.
 - **Fechar por n-gramas:** falla 7,8 años, frente a 11,6 de decir siempre 1609. En los satíricos la mejora puede ser nula.
@@ -65,7 +66,7 @@ python3 gongora_ritmo.py --rantanplan rantanplan --texto soneto.txt
 3. **La columna `sinalefas` del CSV** cuenta de menos en unos 200 versos. Rantanplan puede servir para rehacerla.
 4. **Faltan README y pruebas automáticas.**
 5. **Los sonetos 464 y 468:** OBVIL pierde el texto que sigue a las cursivas; se toman de ADSO (`RESCATE`).
-6. **Por leer:** Matas Caballero (*Sonetos*, Cátedra, 2019) y López Bueno (2012).
+6. **Por leer:** Matas Caballero (*Sonetos*, Cátedra, 2019; siglas CS y SS del 470) y López Bueno (2012).
 
 ## Manuscritos, parado
 
